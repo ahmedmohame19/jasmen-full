@@ -2,16 +2,13 @@
 .DS_Store
 Thumbs.db
 .idea
-.vscode/*
 !.vscode/extensions.json
 
 # Env secrets (never commit)
-.env
-.env.local
-**/.env
 !**/.env.example
 !**/.env.development
 
 # Dependencies / build
 **/node_modules
 **/dist
+config.bat

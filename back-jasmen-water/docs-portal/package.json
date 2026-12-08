@@ -7,8 +7,8 @@
     "copy-specs": "node scripts/copy-specs.mjs",
     "prestart": "node scripts/copy-specs.mjs",
     "prebuild": "node scripts/copy-specs.mjs",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
+    "start": "node init && docusaurus start",
+    "build": "node init && docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "docusaurus": "docusaurus"
@@ -25,8 +25,16 @@
     "react-dom": "^18.3.1"
   },
   "browserslist": {
-    "production": [">0.5%", "not dead", "not op_mini all"],
-    "development": ["last 3 chrome version", "last 3 firefox version", "last 5 safari version"]
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
   },
   "engines": {
     "node": ">=18.0"
