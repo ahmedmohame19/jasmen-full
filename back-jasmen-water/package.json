@@ -4,8 +4,8 @@
   "description": "Jasmen Water backend API",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
+    "start": "node init && node index.js",
+    "dev": "node init && nodemon index.js",
     "seed": "node scripts/seed.js",
     "seed:demo": "node scripts/seed.js",
     "seed:reset": "node scripts/seed.js --reset-passwords --enrich",
