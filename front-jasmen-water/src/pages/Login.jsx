@@ -1,6 +1,8 @@
+import { Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaBolt, FaMobileAlt, FaShieldAlt } from "react-icons/fa";
-import LoginForm from "../features/authentication/LoginForm";
+import { useUser } from "../features/authentication/useUser";
+import LoginPanel from "../features/authentication/LoginPanel";
 import KemetricsMark from "../ui/KemetricsMark";
 import Logo from "../ui/Logo";
 import WaveBackdrop from "../ui/WaveBackdrop";
@@ -22,10 +24,13 @@ const BUBBLES = [
 
 function Login() {
   const [t] = useTranslation();
+  const { isAuthenticated, type } = useUser();
+
+  if (isAuthenticated && type !== undefined) return <Navigate to="/" replace />;
 
   return (
     <main className="flex min-h-screen text-textColor">
-      <section className="relative hidden overflow-hidden bg-hero-gradient text-white lg:flex lg:w-[52%] lg:flex-col lg:justify-between lg:p-[48px] lg:pb-[150px]">
+      <section className="relative hidden overflow-hidden bg-hero-gradient text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[52%] lg:flex-col lg:justify-between lg:self-start lg:p-[48px] lg:pb-[150px]">
         {BUBBLES.map((position) => (
           <span
             key={position}
@@ -35,7 +40,7 @@ function Login() {
         ))}
         <Logo size="large" onDark />
 
-        <div className="relative z-10 max-w-[520px]">
+        <div className="relative z-10 max-w-[400px] 2xl:max-w-[520px]">
           <h2 className="text-5xl font-extrabold leading-tight">
             {t("brand.heroTitle")}
           </h2>
@@ -56,12 +61,12 @@ function Login() {
           </ul>
         </div>
 
-        <KemetricsMark className="absolute end-[10%] top-[24%] h-[260px] w-[208px] animate-float-y opacity-95 drop-shadow-2xl motion-reduce:animate-none" />
+        <KemetricsMark className="absolute end-[6%] top-[22%] h-[190px] w-[152px] animate-float-y opacity-95 drop-shadow-2xl motion-reduce:animate-none 2xl:end-[10%] 2xl:top-[24%] 2xl:h-[260px] 2xl:w-[208px] [@media(max-height:640px)]:hidden" />
 
         <WaveBackdrop className="h-[120px]" />
       </section>
 
-      <section className="relative flex w-full flex-col items-center justify-center gap-[24px] px-[16px] py-[40px] lg:w-[48%]">
+      <section className="relative flex w-full flex-col items-center justify-center gap-[24px] px-[16px] pb-[40px] pt-[88px] lg:w-[48%]">
         <div className="absolute top-[18px] flex items-center gap-[8px] ltr:right-[18px] rtl:left-[18px]">
           <DarkModeToggle />
           <TranslationButton />
@@ -69,7 +74,7 @@ function Login() {
         <div className="lg:hidden">
           <Logo size="large" stacked />
         </div>
-        <LoginForm />
+        <LoginPanel />
       </section>
     </main>
   );
