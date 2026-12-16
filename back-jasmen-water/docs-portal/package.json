@@ -7,8 +7,8 @@
     "copy-specs": "node scripts/copy-specs.mjs",
     "prestart": "node scripts/copy-specs.mjs",
     "prebuild": "node scripts/copy-specs.mjs",
-    "start": "node init && docusaurus start",
-    "build": "node init && docusaurus build",
+    "start": "docusaurus start",
+    "build": "docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "docusaurus": "docusaurus"
