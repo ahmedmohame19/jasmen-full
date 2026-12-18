@@ -12,7 +12,8 @@
     "seed:full": "node scripts/seed.js --full --enrich --reset-passwords",
     "seed:api": "node scripts/seedViaApi.js",
     "seed:consumption": "node scripts/seedConsumptionData.js",
-    "cleanup:consumption": "node scripts/cleanupConsumptionData.js"
+    "cleanup:consumption": "node scripts/cleanupConsumptionData.js",
+    "create:admin": "node scripts/createAdmin.js"
   },
   "author": "",
   "license": "ISC",
