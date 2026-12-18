@@ -1,6 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
-import { MdDashboard, MdAdminPanelSettings } from "react-icons/md";
+import {
+  MdDashboard,
+  MdAdminPanelSettings,
+  MdQrCodeScanner,
+} from "react-icons/md";
 import { FaGears, FaUsersGear } from "react-icons/fa6";
 import { IoStatsChart } from "react-icons/io5";
 import { MdContactSupport } from "react-icons/md";
@@ -45,10 +49,15 @@ const links = [
     permission: "settings:write",
   },
   {
-    title: "Admins",
+    title: "sidebar.admins",
     icon: <MdAdminPanelSettings />,
     to: "/admins",
     permission: "admins:manage",
+  },
+  {
+    title: "sidebar.approveDevice",
+    icon: <MdQrCodeScanner />,
+    to: "/approve-device",
   },
 ];
 
@@ -70,6 +79,11 @@ const clientLinks = [
     icon: <RiContactsFill />,
     to: "/profile",
   },
+  {
+    title: "sidebar.approveDevice",
+    icon: <MdQrCodeScanner />,
+    to: "/approve-device",
+  },
 ];
 
 function MainNav({ closeSidebar }) {
@@ -80,7 +94,7 @@ function MainNav({ closeSidebar }) {
   const linksToDisplay =
     type === true
       ? links.filter(
-          (link) => !link.permission || hasPermission(link.permission)
+          (link) => !link.permission || hasPermission(link.permission),
         )
       : clientLinks;
 
