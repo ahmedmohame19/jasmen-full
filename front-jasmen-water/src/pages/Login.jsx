@@ -30,7 +30,7 @@ function Login() {
 
   return (
     <main className="flex min-h-screen text-textColor">
-      <section className="relative hidden overflow-hidden bg-hero-gradient text-white lg:flex lg:w-[52%] lg:flex-col lg:justify-between lg:p-[48px] lg:pb-[150px]">
+      <section className="relative hidden overflow-hidden bg-hero-gradient text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[52%] lg:flex-col lg:justify-between lg:self-start lg:p-[48px] lg:pb-[150px]">
         {BUBBLES.map((position) => (
           <span
             key={position}
