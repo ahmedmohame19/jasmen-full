@@ -2,9 +2,12 @@
 .DS_Store
 Thumbs.db
 .idea
+.vscode
 !.vscode/extensions.json
 
 # Env secrets (never commit)
+**/.env
+**/.env.*
 !**/.env.example
 !**/.env.development
 
